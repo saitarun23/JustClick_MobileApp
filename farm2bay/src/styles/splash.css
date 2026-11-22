@@ -1,0 +1,270 @@
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 24px 38px;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.splash-overlay.splash-exit {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+}
+
+.splash-skip-icon {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.splash-skip-icon:hover {
+  background: var(--primary);
+}
+
+.splash-center-brand {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.splash-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: popInBrand 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vintage-title-svg {
+  width: min(380px, 84vw);
+  height: auto;
+  display: block;
+}
+
+@keyframes popInBrand {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.cinematic-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  height: 292px;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.viewport-fade-left,
+.viewport-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 84px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.viewport-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #ffffff 18%, rgba(255, 255, 255, 0) 100%);
+}
+
+.viewport-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #ffffff 18%, rgba(255, 255, 255, 0) 100%);
+}
+
+.sky-clouds-layer {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 1800px;
+  z-index: 1;
+  animation: cloudsDrift 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes cloudsDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-420px);
+  }
+}
+
+.panorama-track {
+  position: absolute;
+  bottom: 22px;
+  left: calc(50% - 540px);
+  width: 2400px;
+  height: 270px;
+  z-index: 2;
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+
+.panorama-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.windmill-blades {
+  animation: spinWheel 4.5s linear infinite;
+}
+
+.fixed-center-truck {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: 292px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.splash-truck-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.truck-road-feel {
+  animation: suspensionBounce 0.36s infinite alternate ease-in-out;
+}
+
+.wheel-spin {
+  animation: spinWheel 0.42s linear infinite;
+}
+
+.exhaust-puff {
+  animation: puffFade 0.85s infinite ease-out;
+}
+
+.puff-2 {
+  animation-delay: 0.28s;
+}
+
+.puff-3 {
+  animation-delay: 0.56s;
+}
+
+@keyframes suspensionBounce {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes spinWheel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes puffFade {
+  0% {
+    opacity: 0.85;
+    transform: translate(0, 0) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-24px, -12px) scale(1.45);
+  }
+}
+
+.journey-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  background: #232c22;
+  z-index: 4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.road-shoulder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary);
+}
+
+.road-dashes-scroll {
+  width: 200%;
+  height: 3px;
+  margin-top: 2px;
+  background-image: linear-gradient(to right, #ffffff 48%, transparent 48%);
+  background-size: 44px 3px;
+  animation: roadScroll 0.36s linear infinite;
+}
+
+@keyframes roadScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-44px);
+  }
+}
+
+.splash-footer {
+  width: 100%;
+  max-width: 340px;
+  z-index: 10;
+}
+
+.splash-progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--primary-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-subtle);
+}
+
+.splash-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}

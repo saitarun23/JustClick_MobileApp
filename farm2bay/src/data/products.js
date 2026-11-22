@@ -1,10 +1,37 @@
 export const CATEGORIES = [
-  { id: 'all', label: 'All Harvest' },
-  { id: 'dairy', label: 'Dairy Products' },
-  { id: 'vegetables', label: 'Vegetables' },
-  { id: 'pickles', label: 'Pickles' },
-  { id: 'powders', label: 'Powdered Products' },
-  { id: 'other', label: 'Other Products' },
+  { id: 'all', label: 'All Harvest', tint: '#f2fae6' },
+  { id: 'dairy', label: 'Dairy Products', tint: '#eef7fc' },
+  { id: 'vegetables', label: 'Vegetables', tint: '#eff9e6' },
+  { id: 'pickles', label: 'Pickles', tint: '#fdf2ed' },
+  { id: 'powders', label: 'Powdered Products', tint: '#fcf5e8' },
+  { id: 'other', label: 'Other Products', tint: '#f3f8ec' },
+];
+
+export const HERO_SLIDES = [
+  {
+    id: 'slide-1',
+    eyebrow: 'FARM DIRECT HARVEST & PURE A2 DAIRY',
+    title: 'Fresh farm vegetables, A2 milk & traditional ghee delivered daily',
+    cta: 'Order Now',
+    targetCategory: 'all',
+    bgGradient: 'linear-gradient(115deg, #2d5a1e 0%, #558b15 55%, #78be21 100%)',
+  },
+  {
+    id: 'slide-2',
+    eyebrow: 'TRADITIONAL PICKLES & STONE-GROUND SPICES',
+    title: 'Sun-cured homestead pickles & aromatic powders made in small batches',
+    cta: 'Order Now',
+    targetCategory: 'pickles',
+    bgGradient: 'linear-gradient(115deg, #6e261b 0%, #9e351e 55%, #c84b31 100%)',
+  },
+  {
+    id: 'slide-3',
+    eyebrow: 'COLD-PRESSED OILS, HONEY & COUNTRY MILLETS',
+    title: 'Pure pantry staples sourced directly from trusted rural growers',
+    cta: 'Order Now',
+    targetCategory: 'other',
+    bgGradient: 'linear-gradient(115deg, #1b4332 0%, #3d7a24 55%, #78be21 100%)',
+  },
 ];
 
 export const PRODUCTS = [
@@ -18,7 +45,6 @@ export const PRODUCTS = [
     price: 85,
     origin: 'GreenValley Dairy Farm',
     accent: '#4ea8de',
-    badge: 'Morning Harvest',
   },
   {
     id: 'dairy-2',
@@ -29,7 +55,6 @@ export const PRODUCTS = [
     price: 620,
     origin: 'Nandi Hills Pastures',
     accent: '#f4a261',
-    badge: 'Wood-Churned',
   },
   {
     id: 'dairy-3',
@@ -40,7 +65,6 @@ export const PRODUCTS = [
     price: 130,
     origin: 'GreenValley Dairy Farm',
     accent: '#78be21',
-    badge: 'Zero Preservatives',
   },
   {
     id: 'dairy-4',
@@ -51,7 +75,6 @@ export const PRODUCTS = [
     price: 65,
     origin: 'Deccan Creamery',
     accent: '#e9c46a',
-    badge: 'Thick & Creamy',
   },
 
   // Vegetables
@@ -64,7 +87,6 @@ export const PRODUCTS = [
     price: 54,
     origin: 'Surya Organic Fields',
     accent: '#e63946',
-    badge: 'Pesticide-Free',
   },
   {
     id: 'veg-2',
@@ -75,7 +97,6 @@ export const PRODUCTS = [
     price: 48,
     origin: 'Nilgiri Co-op Farms',
     accent: '#f77f00',
-    badge: 'Picked at Dawn',
   },
   {
     id: 'veg-3',
@@ -86,7 +107,6 @@ export const PRODUCTS = [
     price: 75,
     origin: 'Misty Ridge Growers',
     accent: '#78be21',
-    badge: 'Organic Certified',
   },
   {
     id: 'veg-4',
@@ -97,7 +117,6 @@ export const PRODUCTS = [
     price: 92,
     origin: 'Polyhouse Harvest',
     accent: '#d62828',
-    badge: 'Farm Fresh',
   },
 
   // Pickles
@@ -110,7 +129,6 @@ export const PRODUCTS = [
     price: 195,
     origin: 'Godavari Kitchens',
     accent: '#d95d39',
-    badge: 'Sun-Cured',
   },
   {
     id: 'pickle-2',
@@ -121,7 +139,6 @@ export const PRODUCTS = [
     price: 175,
     origin: 'Orchard Pantry',
     accent: '#e9b44c',
-    badge: 'Cold-Pressed Oil',
   },
   {
     id: 'pickle-3',
@@ -132,7 +149,6 @@ export const PRODUCTS = [
     price: 185,
     origin: 'Heritage Homestead',
     accent: '#c8553d',
-    badge: 'Small Batch',
   },
   {
     id: 'pickle-4',
@@ -143,7 +159,6 @@ export const PRODUCTS = [
     price: 210,
     origin: 'Krishna Delta Farms',
     accent: '#588157',
-    badge: 'Bestseller',
   },
 
   // Powdered Products
@@ -156,7 +171,6 @@ export const PRODUCTS = [
     price: 145,
     origin: 'Erode Spice Growers',
     accent: '#f4a261',
-    badge: 'Stone-Ground',
   },
   {
     id: 'powder-2',
@@ -167,7 +181,6 @@ export const PRODUCTS = [
     price: 160,
     origin: 'Guntur Spice Yards',
     accent: '#d62828',
-    badge: 'Single Origin',
   },
   {
     id: 'powder-3',
@@ -178,7 +191,6 @@ export const PRODUCTS = [
     price: 120,
     origin: 'Arid Belt Farms',
     accent: '#bc6c25',
-    badge: 'Aromatic Roast',
   },
   {
     id: 'powder-4',
@@ -189,7 +201,6 @@ export const PRODUCTS = [
     price: 220,
     origin: 'Sahyadri Herbal Farm',
     accent: '#78be21',
-    badge: 'Shade-Dried',
   },
 
   // Other Products
@@ -202,7 +213,6 @@ export const PRODUCTS = [
     price: 340,
     origin: 'Nallamala Apiaries',
     accent: '#e09f3e',
-    badge: 'Unfiltered',
   },
   {
     id: 'other-2',
@@ -213,7 +223,6 @@ export const PRODUCTS = [
     price: 290,
     origin: 'Anantapur Oil Mill',
     accent: '#dda15e',
-    badge: 'Cold-Pressed',
   },
   {
     id: 'other-3',
@@ -224,7 +233,6 @@ export const PRODUCTS = [
     price: 95,
     origin: 'Mandya Cane Co-op',
     accent: '#9c6644',
-    badge: 'Unrefined',
   },
   {
     id: 'other-4',
@@ -235,6 +243,5 @@ export const PRODUCTS = [
     price: 150,
     origin: 'Farm2Bay Bakery',
     accent: '#cb997e',
-    badge: 'Baked Daily',
   },
 ];

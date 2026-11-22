@@ -1,0 +1,144 @@
+.journey-section {
+  padding: 68px 0;
+  background-color: #ffffff;
+  border-top: 1.5px solid var(--border-subtle);
+}
+
+.journey-heading {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 34px;
+}
+
+.journey-heading h2 {
+  font-family: 'Oswald', Impact, sans-serif;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 3.3vw, 2.6rem);
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.journey-heading p {
+  font-size: 0.92rem;
+  color: #556352;
+}
+
+/* Animated Connecting Farm-to-Bay Route Line */
+.journey-route-bar {
+  max-width: 980px;
+  height: 6px;
+  margin: 0 auto 26px;
+  background: var(--primary-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(120, 190, 33, 0.35);
+}
+
+.journey-route-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+  border-radius: 999px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-cards-grid {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.journey-stage-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 18px 16px 20px;
+  cursor: pointer;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.journey-stage-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.journey-stage-card.active-stage {
+  border: 2px solid var(--ink);
+  box-shadow: 0 7px 0 var(--primary);
+  transform: translateY(-4px);
+}
+
+.journey-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.journey-step-pill {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.journey-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px rgba(120, 190, 33, 0.28);
+}
+
+.journey-visual-box {
+  height: 132px;
+  background: #f8fbf4;
+  border-radius: 14px;
+  border: 1px solid rgba(120, 190, 33, 0.25);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.journey-card-svg {
+  width: 185px;
+  height: 124px;
+}
+
+.journey-truck-anim-wrap {
+  width: 175px;
+  animation: journeyTruckGlide 1.6s infinite alternate ease-in-out;
+}
+
+.journey-truck-svg {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes journeyTruckGlide {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(8px);
+  }
+}
+
+.journey-stage-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.journey-stage-card p {
+  font-size: 0.83rem;
+  color: #556352;
+  line-height: 1.5;
+}

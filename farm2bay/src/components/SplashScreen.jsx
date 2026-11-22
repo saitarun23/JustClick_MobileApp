@@ -4,13 +4,14 @@ import {
   PanoramicWorldIllustration,
   SplashVintageTitle,
 } from './Illustrations';
+import '../styles/splash.css';
 
 export default function SplashScreen({ onFinish }) {
   const [progress, setProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const duration = 4000; // 4.0s smooth Farm-to-Bay journey
+    const duration = 3800;
     const startTime = performance.now();
     let frameId;
 
@@ -25,7 +26,7 @@ export default function SplashScreen({ onFinish }) {
         setTimeout(() => {
           setExiting(true);
           setTimeout(onFinish, 450);
-        }, 320);
+        }, 300);
       }
     };
 
@@ -35,7 +36,6 @@ export default function SplashScreen({ onFinish }) {
 
   return (
     <div className={`splash-overlay ${exiting ? 'splash-exit' : ''}`}>
-      {/* Minimal Arrow Skip Icon */}
       <button
         type="button"
         className="splash-skip-icon"
@@ -60,17 +60,14 @@ export default function SplashScreen({ onFinish }) {
         </svg>
       </button>
 
-      {/* Top Brand Emblem & Farmer's Market Style FARM2BAY Title */}
       <div className="splash-center-brand">
         <SplashVintageTitle />
       </div>
 
-      {/* Widescreen Cinematic Viewport: Fixed Center Truck + Scrolling Farm-to-Bay World */}
       <div className="cinematic-viewport">
         <div className="viewport-fade-left" />
         <div className="viewport-fade-right" />
 
-        {/* Drifting Clouds */}
         <div className="sky-clouds-layer" aria-hidden="true">
           <svg viewBox="0 0 1400 90" fill="none">
             <path d="M140 55H210C218 55 224 49 224 41C224 34 218 28 211 28C208 18 199 12 188 12C175 12 165 22 164 34C151 35 140 44 140 55Z" fill="#f1f5f9" />
@@ -79,7 +76,6 @@ export default function SplashScreen({ onFinish }) {
           </svg>
         </div>
 
-        {/* Continuous Farm (x=540) -> Highway (x=1200) -> City Bay (x=1860) Panorama */}
         <div
           className="panorama-track"
           style={{
@@ -89,21 +85,18 @@ export default function SplashScreen({ onFinish }) {
           <PanoramicWorldIllustration />
         </div>
 
-        {/* Fixed Center Heritage Pickup Truck (Spinning Wheels + Suspension Bounce) */}
         <div className="fixed-center-truck">
           <div className="truck-road-feel">
             <FarmTruckIllustration className="splash-truck-svg" />
           </div>
         </div>
 
-        {/* Moving Asphalt Highway Road */}
         <div className="journey-road">
           <div className="road-shoulder" />
           <div className="road-dashes-scroll" />
         </div>
       </div>
 
-      {/* Minimal Progress Bar */}
       <div className="splash-footer">
         <div className="splash-progress-track">
           <div className="splash-progress-fill" style={{ width: `${progress}%` }} />

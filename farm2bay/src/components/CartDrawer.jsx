@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CheckBadgeIcon, FarmTruckIllustration } from './Illustrations';
+import '../styles/drawer.css';
 
 export default function CartDrawer({
   isOpen,
@@ -47,7 +48,7 @@ export default function CartDrawer({
             {remainingForFree === 0 ? (
               <span className="meter-unlocked">
                 <CheckBadgeIcon size={16} />
-                Free Farm-to-City Truck Delivery unlocked
+                Free Farm-to-Bay Truck Delivery unlocked
               </span>
             ) : (
               <span>

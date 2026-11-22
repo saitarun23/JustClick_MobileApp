@@ -1,0 +1,177 @@
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 38, 26, 0.42);
+  z-index: 500;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cart-drawer {
+  width: min(420px, 100%);
+  height: 100%;
+  background: #ffffff;
+  border-left: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.signin-modal {
+  margin: auto;
+  width: min(390px, 92vw);
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.signin-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signin-form label {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.signin-form input {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--border-subtle);
+}
+
+.drawer-sub {
+  font-size: 0.82rem;
+  color: #556352;
+}
+
+.icon-close-btn {
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.delivery-meter {
+  margin: 14px 0;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.meter-unlocked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.meter-bar {
+  height: 7px;
+  background: #dcebc8;
+  border-radius: 999px;
+  margin-top: 7px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.cart-items-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.cart-item-row {
+  background: #ffffff;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-item-cat {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  text-transform: uppercase;
+}
+
+.cart-item-info h4 {
+  font-size: 0.94rem;
+}
+
+.cart-item-info small {
+  color: #5a6957;
+}
+
+.drawer-footer {
+  border-top: 1.5px solid var(--border-subtle);
+  padding-top: 14px;
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.bill-total {
+  font-weight: 800;
+  font-size: 1.08rem;
+  padding-top: 8px;
+  border-top: 1.5px dashed var(--border-subtle);
+  margin-bottom: 14px;
+}
+
+.checkout-btn {
+  width: 100%;
+}
+
+.empty-cart-box,
+.order-success-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.success-truck-svg {
+  width: 190px;
+  height: auto;
+}

@@ -1,0 +1,104 @@
+.promo-banner-section {
+  padding: 24px 0 18px;
+  background: #ffffff;
+}
+
+.promo-banner-card {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  border-radius: 22px;
+  padding: 34px 42px 42px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(28, 38, 26, 0.12);
+  transition: background 0.4s ease;
+}
+
+.promo-eyebrow {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.promo-banner-content h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  line-height: 1.22;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.promo-order-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-cta);
+  color: var(--ink);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease;
+}
+
+.promo-order-btn:hover {
+  transform: translateY(-2px);
+}
+
+.promo-banner-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.banner-artwork-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+}
+
+.banner-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+}
+
+.banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.banner-dot.active {
+  width: 22px;
+  background: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .promo-banner-card {
+    grid-template-columns: 1fr;
+    padding: 26px 24px 38px;
+  }
+}
