@@ -18,6 +18,7 @@ export default function App() {
   const [signInOpen, setSignInOpen] = useState(false);
   const [signedInUser, setSignedInUser] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState('');
   const [cart, setCart] = useState({
     'dairy-1': 1,
     'veg-1': 1,
@@ -26,6 +27,15 @@ export default function App() {
 
   const scrollPct = useScrollProgress();
   const catalogRef = useRef(null);
+  const toastTimerRef = useRef(null);
+
+  const triggerToast = (message) => {
+    setToastMsg(message);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMsg('');
+    }, 2400);
+  };
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((product) => {
@@ -52,6 +62,9 @@ export default function App() {
   const totalCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
 
   const updateQty = (id, nextQty) => {
+    const product = PRODUCTS.find((p) => p.id === id);
+    const prevQty = cart[id] || 0;
+
     setCart((prev) => {
       const updated = { ...prev };
       if (nextQty <= 0) {
@@ -61,6 +74,10 @@ export default function App() {
       }
       return updated;
     });
+
+    if (product && nextQty > prevQty) {
+      triggerToast(`Tossed ${product.name} into your crate!`);
+    }
   };
 
   const handleSelectCategory = (catId, shouldScroll = false) => {
@@ -70,15 +87,32 @@ export default function App() {
     }
   };
 
+  const handleVoiceSearchComplete = (spokenTerm) => {
+    setActiveCategory('all');
+    setSearchQuery(spokenTerm);
+    triggerToast(`Voice search: "${spokenTerm}"`);
+    if (catalogRef.current) {
+      catalogRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleChangeCity = (newCity) => {
+    setDeliveryCity(newCity);
+    triggerToast(`Bay route set to ${newCity}`);
+  };
+
+  if (showSplash) {
+    return <SplashScreen onFinish={() => setShowSplash(false)} />;
+  }
+
   return (
     <div className="app-shell">
-      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
-
       <Header
         deliveryCity={deliveryCity}
-        onChangeCity={setDeliveryCity}
+        onChangeCity={handleChangeCity}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        onVoiceSearchComplete={handleVoiceSearchComplete}
         totalCount={totalCount}
         onOpenCart={() => setCartOpen(true)}
         signedInUser={signedInUser}
@@ -107,10 +141,20 @@ export default function App() {
 
       <Footer />
 
+      {toastMsg && (
+        <div className="harvest-toast" role="status">
+          <span className="harvest-toast-badge">Farm2Bay</span>
+          <span>{toastMsg}</span>
+        </div>
+      )}
+
       <SignInModal
         isOpen={signInOpen}
         onClose={() => setSignInOpen(false)}
-        onSignIn={(name) => setSignedInUser(name)}
+        onSignIn={(name) => {
+          setSignedInUser(name);
+          triggerToast(`Welcome to the market, ${name}!`);
+        }}
       />
 
       <CartDrawer

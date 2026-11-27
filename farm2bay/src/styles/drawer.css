@@ -1,17 +1,19 @@
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(28, 38, 26, 0.42);
+  background: rgba(28, 38, 26, 0.52);
+  backdrop-filter: blur(2px);
   z-index: 500;
   display: flex;
   justify-content: flex-end;
 }
 
+/* Lined Market Packing-Slip Crate Drawer */
 .cart-drawer {
-  width: min(420px, 100%);
+  width: min(440px, 100%);
   height: 100%;
-  background: #ffffff;
-  border-left: 2px solid var(--ink);
+  background: var(--card-paper);
+  border-left: 3px solid var(--ink);
   display: flex;
   flex-direction: column;
   padding: 22px;
@@ -19,10 +21,11 @@
 
 .signin-modal {
   margin: auto;
-  width: min(390px, 92vw);
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  border-radius: 20px;
+  width: min(400px, 92vw);
+  background: var(--card-paper);
+  border: 3px solid var(--ink);
+  box-shadow: 7px 7px 0px var(--ink);
+  border-radius: 22px;
   padding: 24px;
 }
 
@@ -34,16 +37,20 @@
 }
 
 .signin-form label {
-  font-size: 0.82rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.88rem;
   font-weight: 700;
 }
 
 .signin-form input {
   padding: 11px 14px;
   border-radius: 12px;
-  border: 1.5px solid var(--ink);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard-sm);
+  background: #ffffff;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
+  font-weight: 600;
 }
 
 .drawer-header {
@@ -51,31 +58,76 @@
   justify-content: space-between;
   align-items: flex-start;
   padding-bottom: 14px;
-  border-bottom: 1.5px solid var(--border-subtle);
+  border-bottom: 2px dashed rgba(28, 38, 26, 0.25);
+}
+
+.drawer-header h3 {
+  font-family: 'Anton', 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.4rem;
+  color: var(--barn-red);
 }
 
 .drawer-sub {
+  font-family: 'Fredoka', sans-serif;
   font-size: 0.82rem;
-  color: #556352;
+  color: #4f5e4c;
 }
 
 .icon-close-btn {
-  background: #ffffff;
-  border: 1.5px solid var(--ink);
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  background: var(--gold-cta);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
   cursor: pointer;
+  transition: transform 0.1s ease;
 }
 
-.delivery-meter {
-  margin: 14px 0;
-  background: var(--primary-soft);
-  border: 1.5px solid var(--primary);
+.icon-close-btn:active {
+  transform: translate(1px, 1px);
+}
+
+/* Delivery Slot Selector Pills */
+.slot-selector-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.slot-pill-btn {
+  background: var(--parchment);
+  border: 2px solid var(--ink);
   border-radius: 12px;
+  padding: 7px 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+}
+
+.slot-pill-btn.active {
+  background: var(--primary);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-weight: 700;
+}
+
+/* Free Truck Delivery Progress Meter */
+.delivery-meter {
+  margin: 12px 0;
+  background: var(--primary-soft);
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-hard-sm);
+  border-radius: 14px;
   padding: 10px 14px;
+  font-family: 'Fredoka', sans-serif;
   font-size: 0.84rem;
   font-weight: 600;
 }
@@ -85,11 +137,13 @@
   align-items: center;
   gap: 6px;
   font-weight: 700;
+  color: var(--primary-dark);
 }
 
 .meter-bar {
-  height: 7px;
-  background: #dcebc8;
+  height: 9px;
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
   border-radius: 999px;
   margin-top: 7px;
   overflow: hidden;
@@ -106,15 +160,16 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 6px 0;
+  gap: 11px;
+  padding: 6px 2px;
 }
 
 .cart-item-row {
   background: #ffffff;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 12px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 14px;
+  padding: 11px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -122,22 +177,26 @@
 }
 
 .cart-item-cat {
+  font-family: 'Oswald', sans-serif;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--primary-dark);
   text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .cart-item-info h4 {
-  font-size: 0.94rem;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.96rem;
 }
 
 .cart-item-info small {
   color: #5a6957;
+  font-weight: 600;
 }
 
 .drawer-footer {
-  border-top: 1.5px solid var(--border-subtle);
+  border-top: 2px dashed rgba(28, 38, 26, 0.28);
   padding-top: 14px;
 }
 
@@ -145,14 +204,16 @@
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 
 .bill-total {
-  font-weight: 800;
-  font-size: 1.08rem;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
   padding-top: 8px;
-  border-top: 1.5px dashed var(--border-subtle);
+  border-top: 2px solid var(--ink);
   margin-bottom: 14px;
 }
 
@@ -169,9 +230,17 @@
   justify-content: center;
   text-align: center;
   gap: 14px;
+  font-family: 'Fredoka', sans-serif;
+}
+
+.order-success-box h4 {
+  font-family: 'Anton', 'Oswald', sans-serif;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  color: var(--barn-red);
 }
 
 .success-truck-svg {
-  width: 190px;
+  width: 210px;
   height: auto;
 }

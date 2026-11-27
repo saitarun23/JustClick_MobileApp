@@ -1,104 +1,230 @@
 .promo-banner-section {
-  padding: 24px 0 18px;
-  background: #ffffff;
+  padding: 26px 0 18px;
 }
 
+/* Vintage Hand-Printed Farmer's Market Billboard */
 .promo-banner-card {
   position: relative;
-  max-width: 980px;
+  max-width: 1040px;
   margin: 0 auto;
-  border-radius: 22px;
-  padding: 34px 42px 42px;
+  border-radius: 26px;
+  background: var(--card-paper);
+  border: 3px solid var(--ink);
+  box-shadow: 7px 7px 0px var(--ink);
+  padding: 28px 38px 42px;
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
   gap: 24px;
   overflow: hidden;
-  box-shadow: 0 14px 32px rgba(28, 38, 26, 0.12);
-  transition: background 0.4s ease;
 }
 
-.promo-eyebrow {
+/* Corner Brass Rivets on Billboard */
+.poster-rivet {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--crate-wood);
+  border: 2px solid var(--ink);
+  z-index: 3;
+}
+
+.rivet-tl { top: 14px; left: 14px; }
+.rivet-tr { top: 14px; right: 14px; }
+.rivet-bl { bottom: 14px; left: 14px; }
+.rivet-br { bottom: 14px; right: 14px; }
+
+/* Decorative Sunburst Rays Behind Truck */
+.poster-sunburst {
+  position: absolute;
+  right: -40px;
+  top: -30px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(120, 190, 33, 0.14) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+  pointer-events: none;
+}
+
+.promo-banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.poster-arch-wrap {
+  margin-bottom: 4px;
+}
+
+.poster-arch-svg {
+  width: 260px;
+  height: 46px;
+  display: block;
+}
+
+.promo-eyebrow-stamp {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 800;
+  background: var(--primary);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 5px 12px;
-  border-radius: 999px;
-  margin-bottom: 12px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transform: rotate(-1.5deg);
 }
 
 .promo-banner-content h1 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  line-height: 1.22;
-  color: #ffffff;
+  font-family: 'Anton', 'Oswald', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: var(--barn-red);
+  text-shadow: 2px 2px 0px rgba(28, 38, 26, 0.16);
+  margin-bottom: 12px;
+}
+
+.promo-sub-copy {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #3f4d3c;
+  max-width: 470px;
   margin-bottom: 20px;
+}
+
+.promo-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .promo-order-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: var(--gold-cta);
+  gap: 9px;
+  background: var(--primary);
   color: var(--ink);
-  border: none;
-  border-radius: 999px;
-  padding: 10px 22px;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 800;
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard);
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-  transition: transform 0.15s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
 .promo-order-btn:hover {
-  transform: translateY(-2px);
+  background: var(--gold-cta);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.promo-order-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.promo-journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--parchment);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.promo-journey-link:hover {
+  background: var(--primary-soft);
 }
 
 .promo-banner-visual {
+  position: relative;
+  z-index: 2;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
-.banner-artwork-svg {
+.banner-truck-hero {
   width: 100%;
-  max-width: 280px;
+  max-width: 340px;
   height: auto;
   display: block;
+  filter: drop-shadow(0 6px 0 rgba(28, 38, 26, 0.14));
 }
 
+.banner-ground-line {
+  width: 85%;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 999px;
+  margin-top: -6px;
+}
+
+/* Stamp Dots Carousel Switcher */
 .banner-dots {
   position: absolute;
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 7px;
+  gap: 8px;
+  z-index: 4;
 }
 
 .banner-dot {
-  width: 8px;
-  height: 8px;
+  width: 11px;
+  height: 11px;
   border-radius: 999px;
-  border: none;
-  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid var(--ink);
+  background: var(--parchment-deep);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .banner-dot.active {
-  width: 22px;
-  background: #ffffff;
+  width: 28px;
+  background: var(--primary);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 880px) {
   .promo-banner-card {
     grid-template-columns: 1fr;
-    padding: 26px 24px 38px;
+    padding: 26px 22px 44px;
+    text-align: center;
+  }
+
+  .poster-arch-svg {
+    margin: 0 auto;
+  }
+
+  .promo-sub-copy {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .promo-cta-row {
+    justify-content: center;
   }
 }

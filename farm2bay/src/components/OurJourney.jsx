@@ -11,27 +11,27 @@ import '../styles/journey.css';
 const JOURNEY_STEPS = [
   {
     step: '01',
-    title: 'Morning Harvest in Wooden Crates',
+    title: 'Dawn Harvest in Wooden Crates',
     description:
-      'Farmers hand-pick fresh vegetables and bottle pure A2 milk at dawn, packing every harvest straight into breathable wooden crates.',
+      'Farmers hand-pick crisp vegetables and bottle pure A2 milk at sunrise, packing every harvest into breathable wooden crates.',
   },
   {
     step: '02',
-    title: 'Eco Paper Bags & Glass Jar Packing',
+    title: 'Glass Jars & Kraft Paper Bags',
     description:
-      'Traditional pickles, stone-ground spice powders, and dairy are sealed in glass jars and eco-friendly kraft grocery bags with zero plastic.',
+      'Homemade pickles, stone-ground spice powders, and dairy are sealed in reusable glass jars and kraft paper bags with zero plastic.',
   },
   {
     step: '03',
-    title: 'Farm-to-Bay Pickup Truck Transit',
+    title: 'Farm-to-Bay Pickup Truck Run',
     description:
-      'Our dedicated Farm2Bay pickup trucks carry fresh harvest crates directly from rural farms along the highway into your city bay.',
+      'Our signature green Farm2Bay pickup trucks carry fresh harvest crates directly from rural farms along the highway to your city bay.',
   },
   {
     step: '04',
     title: 'Doorstep Delivery to Your Kitchen',
     description:
-      'Local Farm2Bay delivery partners bring your wooden crate and grocery bag straight to your doorstep while everything is still crisp.',
+      'Neighborhood riders bring your wooden crate or paper grocery bag right to your door while everything is still farm-fresh.',
   },
 ];
 
@@ -42,9 +42,12 @@ export default function OurJourney() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % JOURNEY_STEPS.length);
-    }, 3200);
+    }, 3400);
     return () => clearInterval(timer);
   }, []);
+
+  const progressPct = ((activeStep + 1) / JOURNEY_STEPS.length) * 100;
+  const truckLeftPct = Math.min(92, Math.max(10, progressPct - 8));
 
   return (
     <section
@@ -57,17 +60,24 @@ export default function OurJourney() {
           <span className="eyebrow-tag">FROM RURAL FARMS TO YOUR CITY BAY</span>
           <h2>Our Farm-to-Bay Journey</h2>
           <p>
-            Follow how your daily dairy, vegetables, pickles, and spice powders travel directly
-            from partner farms to your doorstep.
+            Click any stage below to track how your daily harvest travels directly from partner farms to your doorstep.
           </p>
         </div>
 
-        {/* Animated Route Progress Line Connecting All 4 Stages */}
-        <div className="journey-route-bar" aria-hidden="true">
+        {/* Interactive Highway Track with Moving Green Pickup Truck */}
+        <div className="journey-highway-wrap" aria-hidden="true">
           <div
-            className="journey-route-fill"
-            style={{ width: `${((activeStep + 1) / JOURNEY_STEPS.length) * 100}%` }}
-          />
+            className="journey-moving-truck"
+            style={{ left: `${truckLeftPct}%` }}
+          >
+            <FarmTruckIllustration />
+          </div>
+          <div className="journey-route-bar">
+            <div
+              className="journey-route-fill"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
         </div>
 
         <div className="journey-cards-grid">
@@ -81,7 +91,7 @@ export default function OurJourney() {
               >
                 <div className="journey-card-top">
                   <span className="journey-step-pill">STAGE {item.step}</span>
-                  {isCurrent && <span className="journey-live-dot" />}
+                  {isCurrent && <span className="journey-live-tag">ACTIVE</span>}
                 </div>
 
                 <div className="journey-visual-box">

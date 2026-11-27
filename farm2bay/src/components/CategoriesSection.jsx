@@ -1,5 +1,5 @@
 import React from 'react';
-import { CATEGORIES } from '../data/products';
+import { CATEGORIES, PRODUCTS } from '../data/products';
 import { CategorySquareArt, ProductIllustration } from './Illustrations';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import '../styles/categories.css';
@@ -19,18 +19,25 @@ export default function CategoriesSection({
   const activeCategoryObj =
     CATEGORIES.find((c) => c.id === activeCategory) || CATEGORIES[0];
 
+  const getCategoryCount = (catId) => {
+    if (catId === 'all') return PRODUCTS.length;
+    return PRODUCTS.filter((p) => p.category === catId).length;
+  };
+
   return (
     <>
-      {/* TOP CATEGORIES SQUARE TILE ROW WITH FARM BACKDROP */}
+      {/* TOP PLAYFUL TILTED WOODEN CRATE CATEGORIES */}
       <section
         ref={topCatRef}
         className={`top-categories-section reveal-block ${topCatVisible ? 'is-visible' : ''}`}
       >
-        <div className="farm-botanical-strip" aria-hidden="true" />
         <div className="store-container">
           <div className="top-cat-heading">
-            <h2>Top Categories</h2>
-            <p>Discover our wide range of organic farm products</p>
+            <div>
+              <span className="eyebrow-tag">PICK YOUR HARVEST CRATE</span>
+              <h2>Farmer&apos;s Market Aisles</h2>
+            </div>
+            <p>Tap any crate below to jump straight to fresh farm picks</p>
           </div>
 
           <div className="top-cat-row">
@@ -40,7 +47,7 @@ export default function CategoriesSection({
                 <button
                   key={cat.id}
                   type="button"
-                  style={{ transitionDelay: `${index * 55}ms` }}
+                  style={{ transitionDelay: `${index * 45}ms` }}
                   className={`top-cat-item ${isSelected ? 'selected' : ''}`}
                   onClick={() => onSelectCategory(cat.id, true)}
                 >
@@ -58,7 +65,7 @@ export default function CategoriesSection({
         </div>
       </section>
 
-      {/* TWO-COLUMN SPLIT CATEGORIES SIDEBAR + PRODUCT CARDS */}
+      {/* TWO-COLUMN MARKET PEGBOARD SIDEBAR + HANG-TAG PRODUCE SHELF */}
       <section
         ref={catalogRef}
         id="market"
@@ -68,9 +75,11 @@ export default function CategoriesSection({
           ref={gridRef}
           className={`store-container split-catalog-grid reveal-block ${gridVisible ? 'is-visible' : ''}`}
         >
-          {/* Left Square-Thumbnail Sidebar */}
+          {/* Left Pegboard Sidebar */}
           <aside className="categories-sidebar-card">
-            <h3 className="sidebar-title">Categories</h3>
+            <div className="sidebar-header-strip">
+              <h3 className="sidebar-title">Market Stalls</h3>
+            </div>
             <div className="sidebar-cat-list">
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;
@@ -88,30 +97,33 @@ export default function CategoriesSection({
                       <CategorySquareArt category={cat.id} />
                     </span>
                     <span className="sidebar-cat-name">{cat.label}</span>
+                    <span className="sidebar-cat-count">
+                      {getCategoryCount(cat.id)}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </aside>
 
-          {/* Right Product Grid (No Morning Harvest / Organic Certified Badges) */}
+          {/* Right Hang-Tag Produce Grid */}
           <div className="catalog-main-panel">
             <div className="catalog-panel-header">
               <h2>{activeCategoryObj.label}</h2>
               <span className="product-count-label">
-                {filteredProducts.length} items
+                {filteredProducts.length} Fresh Picks
               </span>
             </div>
 
             {filteredProducts.length === 0 ? (
               <div className="no-products-box">
-                <p>No organic products matched your search.</p>
+                <p>No farm items matched your search right now.</p>
                 <button
                   type="button"
                   className="primary-btn"
                   onClick={onResetFilters}
                 >
-                  Reset Filters
+                  Show All Harvest Items
                 </button>
               </div>
             ) : (
@@ -121,7 +133,7 @@ export default function CategoriesSection({
                   return (
                     <article
                       key={product.id}
-                      style={{ transitionDelay: `${(idx % 6) * 45}ms` }}
+                      style={{ transitionDelay: `${(idx % 6) * 40}ms` }}
                       className="product-card"
                     >
                       <div className="card-art-frame">
@@ -146,12 +158,13 @@ export default function CategoriesSection({
                               className="add-btn"
                               onClick={() => onUpdateQty(product.id, 1)}
                             >
-                              + Add
+                              + Toss In
                             </button>
                           ) : (
                             <div className="qty-stepper">
                               <button
                                 type="button"
+                                aria-label="Decrease quantity"
                                 onClick={() => onUpdateQty(product.id, qty - 1)}
                               >
                                 −
@@ -159,6 +172,7 @@ export default function CategoriesSection({
                               <span>{qty}</span>
                               <button
                                 type="button"
+                                aria-label="Increase quantity"
                                 onClick={() => onUpdateQty(product.id, qty + 1)}
                               >
                                 +

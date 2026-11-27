@@ -6,17 +6,21 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="store-container footer-inner">
         <div className="footer-brand-wrap">
-          <Farm2BayLogoMark size={34} />
+          <Farm2BayLogoMark size={40} />
           <div>
             <span className="footer-brand-title">
-              Farm<strong>2</strong>Bay
+              FARM<strong>2</strong>BAY
             </span>
             <p>Connecting rural farmers directly with city kitchens every morning.</p>
           </div>
         </div>
-        <p className="footer-note">
-          Dairy Products • Vegetables • Pickles • Powdered Products • Other Products
-        </p>
+
+        <div className="footer-pills">
+          <span className="footer-pill">Pure A2 Dairy</span>
+          <span className="footer-pill">Farm Vegetables</span>
+          <span className="footer-pill">Artisanal Pickles</span>
+          <span className="footer-pill">Stone-Ground Powders</span>
+        </div>
       </div>
     </footer>
   );

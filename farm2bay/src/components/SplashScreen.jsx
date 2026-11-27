@@ -11,7 +11,7 @@ export default function SplashScreen({ onFinish }) {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const duration = 3800;
+    const duration = 3600;
     const startTime = performance.now();
     let frameId;
 
@@ -26,7 +26,7 @@ export default function SplashScreen({ onFinish }) {
         setTimeout(() => {
           setExiting(true);
           setTimeout(onFinish, 450);
-        }, 300);
+        }, 280);
       }
     };
 
@@ -39,19 +39,20 @@ export default function SplashScreen({ onFinish }) {
       <button
         type="button"
         className="splash-skip-icon"
-        aria-label="Enter Store"
+        aria-label="Enter Market"
         onClick={() => {
           setExiting(true);
-          setTimeout(onFinish, 280);
+          setTimeout(onFinish, 260);
         }}
       >
+        <span>Enter Market</span>
         <svg
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.5"
+          strokeWidth="2.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
@@ -70,9 +71,9 @@ export default function SplashScreen({ onFinish }) {
 
         <div className="sky-clouds-layer" aria-hidden="true">
           <svg viewBox="0 0 1400 90" fill="none">
-            <path d="M140 55H210C218 55 224 49 224 41C224 34 218 28 211 28C208 18 199 12 188 12C175 12 165 22 164 34C151 35 140 44 140 55Z" fill="#f1f5f9" />
-            <path d="M560 44H640C649 44 656 37 656 28C656 20 649 13 641 13C637 3 627 -3 615 -3C601 -3 589 8 588 21C573 22 560 32 560 44Z" fill="#f1f5f9" />
-            <path d="M980 56H1055C1063 56 1070 49 1070 41C1070 33 1064 27 1056 27C1053 17 1043 11 1032 11C1018 11 1007 21 1006 34C992 35 980 44 980 56Z" fill="#f1f5f9" />
+            <path d="M140 55H210C218 55 224 49 224 41C224 34 218 28 211 28C208 18 199 12 188 12C175 12 165 22 164 34C151 35 140 44 140 55Z" fill="#ede3cd" />
+            <path d="M560 44H640C649 44 656 37 656 28C656 20 649 13 641 13C637 3 627 -3 615 -3C601 -3 589 8 588 21C573 22 560 32 560 44Z" fill="#ede3cd" />
+            <path d="M980 56H1055C1063 56 1070 49 1070 41C1070 33 1064 27 1056 27C1053 17 1043 11 1032 11C1018 11 1007 21 1006 34C992 35 980 44 980 56Z" fill="#ede3cd" />
           </svg>
         </div>
 
