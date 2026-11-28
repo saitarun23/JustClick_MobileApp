@@ -1,0 +1,31 @@
+.journey { padding: 70px 0 90px; }
+.j-stage { position: relative; max-width: 1200px; margin: 0 auto; aspect-ratio: 1200 / 520; --b: 46px; }
+.j-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cloud { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(70px); } }
+
+.j-track {
+  position: absolute; left: 8%; width: 80%; height: 4px; border-radius: 2px;
+  top: calc(5% + var(--b) / 2 - 2px); background: rgba(29, 73, 54, 0.18);
+}
+.j-track i { display: block; height: 100%; background: var(--green); border-radius: 2px; }
+
+.j-stop {
+  position: absolute; top: 5%; transform: translateX(-50%); z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.j-badge {
+  width: var(--b); height: var(--b); border-radius: 50%; border: 2px solid var(--deep);
+  display: grid; place-items: center; color: var(--deep); box-shadow: 3px 3px 0 var(--deep);
+}
+.j-stop small { font-size: 9px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--deep); }
+
+.j-truck { position: absolute; bottom: 10%; width: 17%; z-index: 3; }
+.j-truck svg { width: 100%; height: auto; }
+
+@media (max-width: 640px) {
+  .j-stage { --b: 32px; }
+  .j-badge { box-shadow: 2px 2px 0 var(--deep); }
+  .j-badge svg { width: 15px; height: 15px; }
+  .j-stop small { font-size: 7px; letter-spacing: 1px; }
+}

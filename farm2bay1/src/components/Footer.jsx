@@ -1,23 +1,43 @@
-import { Leaf, MapPin, Phone, Mail } from 'lucide-react'
+import React from 'react';
+import { motion } from 'motion/react';
+import { Sprout, Store, Leaf, Truck } from 'lucide-react';
+import { Produce, TruckArt } from './Art.jsx';
+import '../styles/Footer.css';
+
+const ROW = ['tomato', 'carrot', 'spinach', 'orange', 'banana', 'egg', 'jar'];
+const LINKS = [
+  { icon: Store, label: 'Market', href: '#market' },
+  { icon: Leaf, label: 'Picks', href: '#picks' },
+  { icon: Truck, label: 'Delivery', href: '#journey' },
+];
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer__inner">
-        <div>
-          <div className="brand brand--light">
-            <span className="brand__mark"><Leaf size={22} /></span>
-            <span className="brand__name">farm2bay</span>
-          </div>
-          <p>Farm fresh dairy, vegetables, pickles and powders, delivered to your city.</p>
-        </div>
-        <ul>
-          <li><MapPin size={16} /> Andhra Pradesh, India</li>
-          <li><Phone size={16} /> +91 00000 00000</li>
-          <li><Mail size={16} /> hello@farm2bay.com</li>
-        </ul>
+      <div className="f-row" aria-hidden="true">
+        {ROW.map((n, i) => (
+          <motion.span key={i} className="f-item" whileHover={{ y: -8, rotate: -8 }}>
+            <Produce name={n} />
+          </motion.span>
+        ))}
+        <TruckArt parked className="f-truck" />
       </div>
-      <div className="footer__copy">© 2026 farm2bay. All rights reserved.</div>
+      <div className="f-line" />
+
+      <div className="f-bottom">
+        <div className="f-brand">
+          <span className="f-mark"><Sprout size={20} /></span>
+          <span>farm<span className="f-two">2</span>bay</span>
+        </div>
+        <nav className="f-links">
+          {LINKS.map(({ icon: Icon, label, href }) => (
+            <a key={label} href={href} aria-label={label}>
+              <Icon size={18} /> <span>{label}</span>
+            </a>
+          ))}
+        </nav>
+        <small>© 2026 Urmistek</small>
+      </div>
     </footer>
-  )
+  );
 }

@@ -1,0 +1,62 @@
+.hero { position: relative; overflow: hidden; padding: 56px 0 130px; }
+.hero-grid {
+  max-width: 1200px; margin: auto; padding: 0 28px;
+  display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 30px;
+}
+.hero h1 {
+  font-size: clamp(58px, 8vw, 112px); line-height: 0.98; letter-spacing: -2px; color: var(--deep);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.18em;
+}
+.hero h1 .script { font-size: 1.05em; }
+.h-ico {
+  width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--green); color: var(--deep);
+  display: grid; place-items: center; box-shadow: 0.05em 0.05em 0 var(--deep);
+}
+.h-ico svg { width: 55%; height: 55%; }
+.h-ico.alt { background: var(--rust); color: var(--paper); }
+
+/* route: farm > pack > truck > home */
+.route { position: relative; display: flex; align-items: center; max-width: 380px; margin: 34px 0 38px; }
+.route-node {
+  width: 46px; height: 46px; border-radius: 50%; flex: none; position: relative; z-index: 1;
+  display: grid; place-items: center; background: var(--paper);
+  border: 1.5px solid var(--deep); color: var(--deep); animation: light 6s infinite;
+}
+.route-link { flex: 1; height: 0; border-top: 2px dashed #9aac8c; }
+.route-dot {
+  position: absolute; top: 50%; left: 23px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--rust); z-index: 2; transform: translate(-50%, -50%); animation: travel 6s linear infinite;
+}
+@keyframes travel { from { left: 23px; } to { left: calc(100% - 23px); } }
+@keyframes light {
+  0%, 22%, 100% { background: var(--paper); transform: scale(1); }
+  5%, 14% { background: var(--green); transform: scale(1.14); }
+}
+
+/* art */
+.hero-art { position: relative; display: grid; place-items: center; }
+.hero-art:before {
+  content: ''; position: absolute; width: 86%; aspect-ratio: 1; top: 2%;
+  border-radius: 50%; background: var(--mint);
+}
+.stall-art { position: relative; width: min(100%, 600px); height: auto; }
+.chip {
+  position: absolute; width: 52px; height: 52px; border-radius: 50%; background: var(--paper);
+  border: 1px solid #b7c99c; box-shadow: 3px 3px 0 #c8d4b4; color: var(--rust); display: grid; place-items: center; z-index: 2;
+}
+.chip-a { top: 6%; right: 4%; }
+.chip-b { bottom: 18%; left: 0; color: var(--deep); }
+
+/* road */
+.hero-road { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: var(--deep); }
+.hero-road:after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 3px dashed var(--lime); opacity: 0.6;
+}
+.hero-truck { position: absolute; left: 0; bottom: 16px; width: 150px; }
+.hero-truck svg { width: 100%; height: auto; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; padding: 0 20px; }
+  .hero { padding-top: 36px; }
+  .hero-truck { width: 110px; bottom: 14px; }
+}

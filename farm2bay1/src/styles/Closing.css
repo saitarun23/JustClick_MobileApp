@@ -1,0 +1,21 @@
+.closing { position: relative; overflow: hidden; background: var(--deep); color: var(--cream); text-align: center; padding: 90px 20px 80px; }
+.closing-sun {
+  position: absolute; top: -110px; right: -120px; width: 370px; height: 370px; border-radius: 50%;
+  border: 1px solid #51704d; box-shadow: 0 0 0 25px rgba(255, 255, 255, 0.03), 0 0 0 60px rgba(255, 255, 255, 0.03);
+}
+.floater { position: absolute; z-index: 1; opacity: 0.95; }
+.floater svg { width: 100%; height: auto; }
+.closing-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.closing h2 { font-size: clamp(38px, 6vw, 64px); color: var(--cream); line-height: 1.05; }
+.closing .script { color: var(--lime); }
+.closing-truck { width: min(70vw, 340px); margin-top: 30px; }
+.closing-truck svg { width: 100%; height: auto; }
+.closing-road { width: min(90vw, 620px); border-top: 3px dashed #51704d; margin: -20px 0 34px; }
+.btn-light {
+  display: inline-flex; align-items: center; gap: 12px; background: var(--cream); color: var(--deep);
+  padding: 15px 22px; font-weight: 700; font-size: 13px; border-radius: 3px; box-shadow: 4px 4px 0 var(--green);
+}
+@media (max-width: 640px) {
+  .closing { padding: 70px 16px 60px; }
+  .floater:nth-child(n + 7) { display: none; }
+}

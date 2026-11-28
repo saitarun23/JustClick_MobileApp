@@ -1,57 +1,58 @@
-import { Milk, Carrot, Citrus, Wheat, Package, Plus, Minus } from 'lucide-react'
+import React from 'react';
+import { motion } from 'motion/react';
+import { Leaf, Plus, Minus, Scale } from 'lucide-react';
+import { Produce } from './Art.jsx';
+import '../styles/Products.css';
 
-const icons = { dairy: Milk, vegetables: Carrot, pickles: Citrus, powders: Wheat, others: Package }
-
-export default function Products({ items, categories, active, setActive, cart, add, remove }) {
+export default function Products({ products, cart, add, remove }) {
   return (
-    <section id="products" className="section">
-      <div className="container">
-        <h2 className="section__title">Fresh picks for you</h2>
+    <section className="picks wrap" id="picks">
+      <div className="sec-head">
+        <span className="sec-ico"><Leaf /></span>
+        <h2>Fresh in the <em className="script">basket.</em></h2>
+      </div>
 
-        <div className="chips">
-          <button className={active === 'all' ? 'chip chip--on' : 'chip'} onClick={() => setActive('all')}>All</button>
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              className={active === c.id ? 'chip chip--on' : 'chip'}
-              onClick={() => setActive(c.id)}
+      <div className="pick-grid">
+        {products.map((p, i) => {
+          const n = cart[p.name] || 0;
+          return (
+            <motion.article
+              className="pick"
+              key={p.name}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08 }}
             >
-              {c.name}
-            </button>
-          ))}
-        </div>
+              <div className="pick-crate" style={{ background: p.bg }}>
+                <span className="pick-sign">{p.name}</span>
+                <motion.div className="pick-art" whileHover={{ scale: 1.12, rotate: -6 }}>
+                  <Produce name={p.art} />
+                </motion.div>
+              </div>
 
-        {items.length === 0 && <p className="empty">No products found.</p>}
+              <div className="pick-slats">
+                <span className="pick-price">₹{p.price}</span>
+              </div>
 
-        <div className="grid">
-          {items.map((p) => {
-            const Icon = icons[p.category]
-            const tint = categories.find((c) => c.id === p.category).tint
-            const qty = cart[p.id] || 0
-            return (
-              <article className="card" key={p.id}>
-                <div className="card__img" style={{ background: tint }}>
-                  <Icon size={64} strokeWidth={1.4} />
-                </div>
-                <h3>{p.name}</h3>
-                <span className="card__unit">{p.unit}</span>
-                <div className="card__row">
-                  <strong>Rs. {p.price}</strong>
-                  {qty === 0 ? (
-                    <button className="add" onClick={() => add(p.id)}>Add</button>
-                  ) : (
-                    <div className="qty">
-                      <button onClick={() => remove(p.id)} aria-label="Decrease"><Minus size={16} /></button>
-                      <span>{qty}</span>
-                      <button onClick={() => add(p.id)} aria-label="Increase"><Plus size={16} /></button>
-                    </div>
-                  )}
-                </div>
-              </article>
-            )
-          })}
-        </div>
+              <div className="pick-foot">
+                <span className="pick-unit"><Scale size={14} /> {p.unit}</span>
+                {n === 0 ? (
+                  <button className="pick-add" onClick={() => add(p.name)} aria-label={`Add ${p.name}`}>
+                    <Plus size={20} />
+                  </button>
+                ) : (
+                  <div className="pick-qty">
+                    <button onClick={() => remove(p.name)} aria-label="Remove one"><Minus size={14} /></button>
+                    <b>{n}</b>
+                    <button onClick={() => add(p.name)} aria-label="Add one"><Plus size={14} /></button>
+                  </div>
+                )}
+              </div>
+            </motion.article>
+          );
+        })}
       </div>
     </section>
-  )
+  );
 }

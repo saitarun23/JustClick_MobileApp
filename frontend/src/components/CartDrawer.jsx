@@ -1,0 +1,8 @@
+import React from 'react';
+import {AnimatePresence,motion} from 'motion/react';
+import {ArrowRight,Minus,Plus,Truck,X} from 'lucide-react';
+import './CartDrawer.css';
+export default function CartDrawer({open,onClose,products,cart,add,remove,total}){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);
+ return <AnimatePresence>{open&&<motion.div className="cart-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={onClose}><motion.aside className="cart-panel" initial={{x:400}} animate={{x:0}} exit={{x:400}} onClick={e=>e.stopPropagation()}><div className="cart-head"><h2>Your basket <span>({count})</span></h2><button onClick={onClose}><X/></button></div>{count===0?<div className="empty-cart"><div>🧺</div><h3>Basket's looking a little empty</h3><p>Let's add something fresh and lovely.</p><button className="btn-primary" onClick={onClose}>Explore the market <ArrowRight/></button></div>:<><div className="cart-items">{products.filter(p=>cart[p.name]).map(p=><div className="cart-item" key={p.name}><span className="cart-emoji">{p.emoji}</span><div className="cart-item-details"><b>{p.name}</b><small>₹{p.price} · {p.unit}</small><div className="cart-qty"><button onClick={()=>remove(p.name)}><Minus size={13}/></button>{cart[p.name]}<button onClick={()=>add(p.name)}><Plus size={13}/></button></div></div><strong>₹{p.price*cart[p.name]}</strong></div>)}</div><div className="cart-total"><span>Subtotal</span><b>₹{total}</b></div><p className="cart-delivery-note"><Truck size={16}/> Delivery fees calculated at checkout.</p><button className="checkout-btn" onClick={()=>alert('Demo checkout — connect your checkout flow here!')}>Continue to checkout <ArrowRight size={17}/></button></>}</motion.aside></motion.div>}</AnimatePresence>;
+}
