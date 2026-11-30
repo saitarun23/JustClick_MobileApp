@@ -1,25 +1,13 @@
-.footer { background: var(--forest); color: var(--cream); padding-bottom: 28px; }
-.f-row {
-  max-width: 1200px; margin: 0 auto; padding: 46px 28px 0;
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
-}
-.f-item { width: clamp(34px, 5vw, 58px); display: block; }
-.f-item svg { width: 100%; height: auto; }
-.f-truck { width: clamp(90px, 12vw, 150px); height: auto; margin-bottom: -8px; }
-.f-line { max-width: 1144px; margin: 0 auto; border-top: 3px dashed #51704d; }
-.f-bottom {
-  max-width: 1200px; margin: 0 auto; padding: 26px 28px 0;
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
-}
-.f-brand { display: flex; align-items: center; gap: 10px; font-family: Oswald; font-weight: 600; font-size: 22px; letter-spacing: -0.5px; }
-.f-mark { width: 34px; height: 34px; background: var(--green); color: var(--deep); border-radius: 50% 50% 48% 12%; display: grid; place-items: center; transform: rotate(-7deg); }
-.f-two { color: var(--rust); }
-.f-links { display: flex; gap: 22px; }
-.f-links a { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #cfe2b4; transition: 0.2s; }
-.f-links a:hover { color: var(--green); }
-.footer small { font-size: 10px; color: #8fa58a; }
-@media (max-width: 640px) {
-  .f-bottom { justify-content: center; text-align: center; }
-  .f-links a span { display: none; }
-  .f-row { padding: 36px 16px 0; }
-}
+.footer { position: relative; overflow: hidden; background: var(--deep); color: var(--cream); text-align: center; padding: 80px 20px 40px; }
+.f-circles i { position: absolute; border-radius: 50%; display: block; }
+.f-circles i:nth-child(1) { width: 300px; height: 300px; left: -110px; bottom: -130px; background: var(--green); opacity: 0.35; }
+.f-circles i:nth-child(2) { width: 220px; height: 220px; left: 80px; bottom: -130px; background: var(--rust); opacity: 0.4; }
+.f-circles i:nth-child(3) { width: 260px; height: 260px; right: -90px; top: -110px; background: var(--sun); opacity: 0.3; }
+.f-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.footer h2 { font-size: clamp(56px, 9vw, 100px); line-height: 1; color: var(--cream); font-weight: 400; }
+.footer h2 span { color: var(--lime); }
+.footer p { font-size: 20px; font-weight: 300; color: #cfe2b4; }
+.footer .dots { width: min(360px, 80%); border-top-color: #51704d; margin: 14px 0; }
+.footer nav { display: flex; gap: 28px; font-size: 18px; font-weight: 500; }
+.footer nav a:hover { color: var(--lime); }
+.footer small { margin-top: 20px; font-size: 13px; color: #8fa58a; }

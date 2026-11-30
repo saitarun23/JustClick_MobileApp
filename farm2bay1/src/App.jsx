@@ -2,9 +2,8 @@ import React, { useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Market from './components/Market.jsx';
-import Products from './components/Products.jsx';
+import Menu from './components/Menu.jsx';
 import Journey from './components/Journey.jsx';
-import Closing from './components/Closing.jsx';
 import Footer from './components/Footer.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
 import { PRODUCTS } from './products/data.js';
@@ -30,9 +29,8 @@ export default function App() {
       <main>
         <Hero />
         <Market />
-        <Products products={PRODUCTS} cart={cart} add={add} remove={remove} />
+        <Menu products={PRODUCTS} cart={cart} add={add} remove={remove} />
         <Journey />
-        <Closing />
       </main>
       <Footer />
       <CartDrawer

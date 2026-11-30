@@ -1,60 +1,129 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Sprout, Package, Truck, Home, Leaf } from 'lucide-react';
-import { Stall, TruckArt } from './Art.jsx';
+import React, { useCallback, useMemo, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { ALL_IMAGES, findImage } from '../images.js';
 import '../styles/Hero.css';
 
-const ROUTE = [Sprout, Package, Truck, Home];
+/* ------------------------------------------------------------------
+   EDIT THIS LIST. One object = one slide.
+   image : a word from the file name in src/assets/images
+   bg    : wash color on the left     color : accent color
+   ------------------------------------------------------------------ */
+const SLIDES = [
+  {
+    image: 'vegetable',
+    tag: 'Straight from the farm',
+    title: 'Fresh',
+    accent: 'Vegetables',
+    text: 'Crisp greens, ripe tomatoes and roots, picked at sunrise.',
+    cta: 'Shop vegetables',
+    bg: '#1d4936',
+    color: '#78be21',
+  },
+  {
+    image: 'fruits',
+    tag: 'Naturally ripened',
+    title: 'Sweet',
+    accent: 'Fruits',
+    text: 'Juicy seasonal fruit from local orchards, never stored for weeks.',
+    cta: 'Shop fruit',
+    bg: '#7a2e1d',
+    color: '#f4b860',
+  },
+  {
+    image: 'powder',
+    tag: 'Stone ground',
+    title: 'Pure',
+    accent: 'Flour & Spices',
+    text: 'Freshly milled flour and hand-ground spices in small batches.',
+    cta: 'Shop pantry',
+    bg: '#4a3220',
+    color: '#e5b844',
+  },
+  {
+    image: 'dairy',
+    tag: 'Farm daily',
+    title: 'Fresh',
+    accent: 'Dairy',
+    text: 'Milk and butter from nearby farms, collected every morning.',
+    cta: 'Shop dairy',
+    bg: '#23424f',
+    color: '#9fd8e6',
+  },
+];
+
+const SLIDE_MS = 3000; // 3 seconds
 
 export default function Hero() {
+  const slides = useMemo(
+    () =>
+      SLIDES.map((s, idx) => ({
+        ...s,
+        url: findImage(s.image) || ALL_IMAGES[idx]?.url || null,
+      })),
+    []
+  );
+
+  const n = slides.length;
+  const [st, setSt] = useState({ i: 0, prev: n - 1 });
+  const { i, prev } = st;
+
+  const go = useCallback(
+    (to) => setSt((s) => ({ prev: s.i, i: (to + n) % n })),
+    [n]
+  );
+
+  const cur = slides[i];
+
   return (
-    <section className="hero" id="home">
-      <div className="hero-grid">
-        <div className="hero-copy">
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-            <span>Farm</span>
-            <span className="h-ico"><Sprout /></span>
-            <span>to</span>
-            <span className="h-ico alt"><Truck /></span>
-            <em className="script">Bay.</em>
-          </motion.h1>
+    <section
+      className="hf"
+      id="home"
+      style={{ '--bg': cur.bg, '--accent': cur.color }}
+    >
+      {/* full screen images, circle reveal */}
+      <div className="hf-imgs">
+        {slides.map((s, k) => {
+          const cls = k === i ? 'hf-img on' : k === prev ? 'hf-img prev' : 'hf-img';
+          return (
+            <div key={k} className={cls}>
+              {s.url && <img src={s.url} alt={s.accent} draggable={false} />}
+            </div>
+          );
+        })}
+      </div>
 
-          <div className="route" aria-hidden="true">
-            {ROUTE.map((Icon, i) => (
-              <React.Fragment key={i}>
-                <span className="route-node" style={{ animationDelay: `${i * 2 - 0.3}s` }}>
-                  <Icon size={20} />
-                </span>
-                {i < ROUTE.length - 1 && <i className="route-link" />}
-              </React.Fragment>
-            ))}
-            <span className="route-dot" />
-          </div>
+      {/* light color wash behind the text */}
+      <div className="hf-wash" />
 
-          <a className="btn-primary" href="#picks">
-            Shop <ArrowRight size={18} />
+      {/* text */}
+      <div className="hf-wrap">
+        <div className="hf-text" key={i}>
+          <span className="hf-tag">{cur.tag}</span>
+          <h1 className="script hf-title">
+            {cur.title} <span>{cur.accent}</span>
+          </h1>
+          <p className="hf-sub">{cur.text}</p>
+          <a href="#market" className="hf-cta">
+            {cur.cta} <ArrowRight size={20} />
           </a>
-        </div>
-
-        <div className="hero-art">
-          <Stall />
-          <motion.span className="chip chip-a" animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity }}>
-            <Leaf size={22} />
-          </motion.span>
-          <motion.span className="chip chip-b" animate={{ y: [0, 8, 0] }} transition={{ duration: 3.6, repeat: Infinity }}>
-            <Truck size={22} />
-          </motion.span>
         </div>
       </div>
 
-      <div className="hero-road" aria-hidden="true">
-        <motion.div
-          className="hero-truck"
-          animate={{ x: ['-20vw', '110vw'] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-        >
-          <TruckArt />
-        </motion.div>
+      {/* progress lines: each fills in 3 seconds, never pauses */}
+      <div className="hf-lines">
+        {slides.map((s, k) => (
+          <button key={k} onClick={() => go(k)} aria-label={s.accent} className={k === i ? 'on' : ''}>
+            <span>
+              {k === i && (
+                <i
+                  key={`${i}-bar`}
+                  style={{ animationDuration: `${SLIDE_MS}ms` }}
+                  onAnimationEnd={() => go(i + 1)}
+                />
+              )}
+            </span>
+          </button>
+        ))}
       </div>
     </section>
   );

@@ -1,45 +1,45 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Store } from 'lucide-react';
-import { Awning, Produce } from './Art.jsx';
+import { Doodle } from './Doodle.jsx';
+import { findImage } from '../images.js';
 import { CATEGORIES } from '../products/data.js';
 import '../styles/Market.css';
 
 export default function Market() {
   return (
-    <section className="market wrap" id="market">
-      <div className="sec-head">
-        <span className="sec-ico"><Store /></span>
-        <h2>The <em className="script">market</em></h2>
-      </div>
+    <section className="market" id="market">
+      <div className="wrap">
+        <div className="market-head">
+          <h2 className="sec-title">Pick your goodness</h2>
+          <p className="sec-sub">Little things from the farm</p>
+        </div>
 
-      <div className="stall-row">
-        {CATEGORIES.map((c, i) => (
-          <motion.a
-            key={c.name}
-            href="#picks"
-            className="mini-stall"
-            style={{ '--bg': c.bg }}
-            whileHover="hover"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-          >
-            <motion.div className="ms-awning" variants={{ hover: { scaleY: 1.14 } }}>
-              <Awning n={6} a={c.a} b={c.b} />
-            </motion.div>
-            <span className="ms-post l" />
-            <span className="ms-post r" />
-            <motion.div className="ms-produce" variants={{ hover: { y: -10, rotate: -6 } }}>
-              <Produce name={c.art} />
-            </motion.div>
-            <div className="ms-counter">
-              <h3>{c.name}</h3>
-              <ArrowUpRight size={18} />
-            </div>
-          </motion.a>
-        ))}
+        <div className="sq-grid">
+          {CATEGORIES.map((c, i) => {
+            const url = findImage(...c.keys);
+            return (
+              <motion.a
+                key={c.name}
+                href="#menu"
+                className="sq"
+                style={{ '--tint': c.tint, '--tone': c.tone }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                <span className="sq-no">0{i + 1}</span>
+                <h3 className="script">{c.name}</h3>
+                <div className="sq-half" />
+                {url ? (
+                  <img className="sq-img" src={url} alt={c.name} draggable={false} />
+                ) : (
+                  <Doodle className="sq-doodle" name={c.art} sw={2} stroke="#1d4936" />
+                )}
+              </motion.a>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
