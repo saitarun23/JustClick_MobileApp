@@ -105,7 +105,7 @@ export const CATEGORIES = [
   },
   
   {
-    name: "Pantry",
+    name: "Spices & powders",
     keys: ["pantry", "jar", "powder"],
     art: "jar",
     tint: "#d6e3ce",
