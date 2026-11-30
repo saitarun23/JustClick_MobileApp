@@ -79,11 +79,12 @@
   align-items: stretch;
 }
 
-/* Card */
+/* Card: tinted text section background */
 .pr {
+  --card-bg: color-mix(in srgb, var(--color) 14%, var(--tint));
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--card-bg);
   border-radius: 12px;
   box-shadow: 0 16px 28px -18px rgba(29, 73, 54, 0.55);
   transition: transform 0.3s, box-shadow 0.3s;
@@ -96,7 +97,7 @@
   box-shadow: 0 0 0 2px var(--deep), 0 16px 28px -18px rgba(29, 73, 54, 0.55);
 }
 
-/* Poster panel */
+/* Poster panel: white image background */
 .pr-art {
   position: relative;
   aspect-ratio: 1 / 0.98;
@@ -107,8 +108,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: 12px 12px 0 0;
-  /* the product color, slightly deepened so it feels rich */
-  background: color-mix(in srgb, var(--color) 14%, var(--tint));
+  background: #ffffff;
 }
 
 /* Huge faded name behind the image */
@@ -134,15 +134,15 @@
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, var(--tint) 45%, transparent);
   transition: transform 0.4s, background 0.4s;
 }
 .pr:hover .pr-sun {
   transform: translate(-50%, -50%) scale(1.08);
-  background: rgba(255, 255, 255, 0.65);
+  background: color-mix(in srgb, var(--tint) 65%, transparent);
 }
 
-/* Product image: white background melts into the panel color */
+/* Product image */
 .pr-img,
 .pr-doodle {
   position: absolute;
@@ -169,14 +169,17 @@
   transform: translateX(-50%) scale(1.08) rotate(-2deg);
 }
 
-/* Wavy edge between panel and body */
+/* Wavy edge masked with the card's text background color */
 .pr-wave {
   position: absolute;
   left: 0;
   right: 0;
   bottom: -1px;
   height: 30px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C 50 0, 100 0, 150 15 S 250 30, 300 15 S 370 2, 400 15 V30 H0Z' fill='%23ffffff'/%3E%3C/svg%3E")
+  background: var(--card-bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C 50 0, 100 0, 150 15 S 250 30, 300 15 S 370 2, 400 15 V30 H0Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15 C 50 0, 100 0, 150 15 S 250 30, 300 15 S 370 2, 400 15 V30 H0Z'/%3E%3C/svg%3E")
     center / 100% 100% no-repeat;
 }
 
@@ -251,9 +254,10 @@
   margin: 6px 0 16px;
   padding-right: 80px;
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--deep);
+  opacity: 0.78;
 }
 
 /* Add button */
@@ -289,7 +293,7 @@
   margin-top: auto;
   padding: 5px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--tint) 55%, #fff);
+  background: rgba(255, 255, 255, 0.78);
   color: var(--deep);
 }
 .pr-qty button {
