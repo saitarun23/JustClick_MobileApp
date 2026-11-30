@@ -1,9 +1,9 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Doodle } from './Doodle.jsx';
-import { findImage } from '../images.js';
-import { CATEGORIES } from '../products/data.js';
-import '../styles/Market.css';
+import React from "react";
+import { motion } from "motion/react";
+import { Doodle } from "./Doodle.jsx";
+import { findImage } from "../images.js";
+import { CATEGORIES } from "../products/data.js";
+import "../styles/Market.css";
 
 export default function Market() {
   return (
@@ -22,19 +22,26 @@ export default function Market() {
                 key={c.name}
                 href="#menu"
                 className="sq"
-                style={{ '--tint': c.tint, '--tone': c.tone }}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
-                <span className="sq-no">0{i + 1}</span>
                 <h3 className="script">{c.name}</h3>
-                <div className="sq-half" />
                 {url ? (
-                  <img className="sq-img" src={url} alt={c.name} draggable={false} />
+                  <img
+                    className="sq-img"
+                    src={url}
+                    alt={c.name}
+                    draggable={false}
+                  />
                 ) : (
-                  <Doodle className="sq-doodle" name={c.art} sw={2} stroke="#1d4936" />
+                  <Doodle
+                    className="sq-doodle"
+                    name={c.art}
+                    sw={2}
+                    stroke="#1d4936"
+                  />
                 )}
               </motion.a>
             );
