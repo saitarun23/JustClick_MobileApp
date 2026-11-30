@@ -90,14 +90,14 @@ export const CATEGORIES = [
     tone: "#488e45",
   },
   {
-    name: "Dairy & eggs",
+    name: "Dairy",
     keys: ["dairy", "egg", "milk"],
     art: "egg",
     tint: "#e8d9cf",
     tone: "#b84a2e",
   },
   {
-    name: "Fruit",
+    name: "Fruits",
     keys: ["fruit"],
     art: "pear",
     tint: "#f1d8bb",
