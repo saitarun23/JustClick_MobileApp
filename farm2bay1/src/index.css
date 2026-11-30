@@ -12,7 +12,7 @@
   --leaf: #488e45;
   --lime: #a7ce67;
   --sun: #e5b844;
-  --bg: #f6f0dd;   /* warm cream: suits the white-outline veg illustrations */
+  --bg: #FFFCF2;   /* warm cream: suits the white-outline veg illustrations */
   --sage: #FFFDF5;/* soft green section background */
 }
 html { scroll-behavior: smooth; }
