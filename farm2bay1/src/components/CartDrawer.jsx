@@ -1,6 +1,6 @@
 import React from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Minus, Plus, X } from "lucide-react";
+import { ArrowRight, Minus, Plus, ShoppingBasket, X } from "lucide-react";
 import { Doodle } from "./Doodle.jsx";
 import { findImage } from "../images.js";
 import "../styles/CartDrawer.css";
@@ -15,6 +15,8 @@ export default function CartDrawer({
   total,
 }) {
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
+  const items = products.filter((p) => cart[p.name]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -37,85 +39,102 @@ export default function CartDrawer({
               <h2 className="script">
                 Your basket <span>{count}</span>
               </h2>
-              <button onClick={onClose} aria-label="Close basket">
-                <X />
+              <button
+                className="cart-close"
+                onClick={onClose}
+                aria-label="Close basket"
+              >
+                <X size={20} />
               </button>
             </div>
 
             {count === 0 ? (
               <div className="empty-cart">
                 <div className="empty-badge">
-                  <Doodle name="crate" sw={2.4} />
+                  <ShoppingBasket size={44} strokeWidth={1.6} />
                 </div>
                 <h3 className="script">Nothing here yet</h3>
-                <button className="btn" onClick={onClose}>
+                <p>Add something fresh from today’s menu.</p>
+                <button className="cart-back" onClick={onClose}>
                   Back to the menu
                 </button>
               </div>
             ) : (
               <>
                 <div className="cart-items">
-                  {products
-                    .filter((p) => cart[p.name])
-                    .map((p) => (
-                      <div className="cart-item" key={p.name}>
-                        <span
-                          className="cart-badge"
-                          style={{ background: p.color }}
-                        >
-                          <Doodle name={p.art} sw={2.6} />
-                        </span>
-                        <div className="cart-item-details">
+                  {items.map((p) => {
+                    const url = findImage(p.key);
+                    const n = cart[p.name];
+                    return (
+                      <div
+                        className="cart-item"
+                        key={p.name}
+                        style={{
+                          "--tint": p.tint || "#e6efd0",
+                          "--color": p.color || "#4a8c45",
+                        }}
+                      >
+                        <div className="cart-thumb">
+                          {url ? (
+                            <img src={url} alt={p.name} draggable={false} />
+                          ) : (
+                            <Doodle
+                              name={p.art}
+                              sw={2.4}
+                              stroke="#1d4936"
+                            />
+                          )}
+                        </div>
+
+                        <div className="cart-info">
                           <b className="script">{p.name}</b>
-                          {(() => {
-                            const url = findImage(p.key);
-                            return (
-                              <span
-                                className={`cart-badge${url ? " has-img" : ""}`}
-                                style={{ background: url ? p.tint : p.color }}
-                              >
-                                {url ? (
-                                  <img
-                                    src={url}
-                                    alt={p.name}
-                                    draggable={false}
-                                  />
-                                ) : (
-                                  <Doodle name={p.art} sw={2.6} />
-                                )}
-                              </span>
-                            );
-                          })()}
                           <small>
                             ₹{p.price} · {p.unit}
                           </small>
+
                           <div className="cart-qty">
-                            <button onClick={() => remove(p.name)}>
-                              <Minus size={13} />
+                            <button
+                              onClick={() => remove(p.name)}
+                              aria-label={`Remove one ${p.name}`}
+                            >
+                              <Minus size={14} />
                             </button>
-                            {cart[p.name]}
-                            <button onClick={() => add(p.name)}>
-                              <Plus size={13} />
+                            <span>{n}</span>
+                            <button
+                              onClick={() => add(p.name)}
+                              aria-label={`Add one ${p.name}`}
+                            >
+                              <Plus size={14} />
                             </button>
                           </div>
                         </div>
-                        <strong>₹{p.price * cart[p.name]}</strong>
+
+                        <strong className="cart-line">₹{p.price * n}</strong>
                       </div>
-                    ))}
+                    );
+                  })}
                 </div>
 
-                <div className="cart-total">
-                  <span>Subtotal</span>
-                  <b>₹{total}</b>
+                <div className="cart-summary">
+                  <div className="cart-row">
+                    <span>
+                      {count} {count === 1 ? "item" : "items"}
+                    </span>
+                    <span>₹{total}</span>
+                  </div>
+                  <div className="cart-total">
+                    <span>Subtotal</span>
+                    <b>₹{total}</b>
+                  </div>
+                  <button
+                    className="checkout-btn"
+                    onClick={() =>
+                      alert("Demo checkout — connect your checkout flow here!")
+                    }
+                  >
+                    Checkout <ArrowRight size={18} />
+                  </button>
                 </div>
-                <button
-                  className="checkout-btn"
-                  onClick={() =>
-                    alert("Demo checkout — connect your checkout flow here!")
-                  }
-                >
-                  Checkout <ArrowRight size={17} />
-                </button>
               </>
             )}
           </motion.aside>
